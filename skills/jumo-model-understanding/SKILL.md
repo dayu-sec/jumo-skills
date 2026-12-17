@@ -367,11 +367,11 @@ Use `jumo init` as the current syntax reference when uncertain. Verify small edi
 
 | Mistake | Why It Fails | Fix |
 |---------|--------------|-----|
-| `struct<domain> Name { id: str }` | `struct<domain>` and lowercase types (`str`, `int`) are not recognized by current CLI | Use `struct Name { id: String }` with PascalCase types |
-| `message<command> Name { }` | `message<command>` is a planned syntax, not in current CLI | Use `command Name { }` |
-| `interface Name { entry X }` | `entry` inside interface is not supported by current CLI | Declare interface without `entry`; route bindings go in comments or studio views |
+| `struct<domain> Name { id: str }` | `struct<domain>` is supported, but lowercase types (`str`, `int`) are not | Use `struct Name { id: String }` or `struct<domain> Name { id: String }` with PascalCase types |
+| `message<command> Name { }` | `message<command>` is supported by current CLI | Keep `message<command>` (or legacy `command`) |
+| `interface Name { entry X }` | Interface entries are declared inside interface bindings (`interface Name by http { entry X { ... } }`) | Check `binding.mju` entry syntax |
 | `handler on X { call Y }` in flow | Handler-level flow constructs are not in current CLI | Use `actor`/`trigger`/`creates`/`step`/`create` in flows |
-| `meta { ... }` inside `struct<domain> { id: str }` | `meta` only works with unannotated `struct` and PascalCase types | Use `struct` without `<domain>` and capitalize types |
+| `meta { ... }` inside `struct<domain> { id: str }` | `meta` works inside `struct` (including annotated forms), while lowercase types are rejected | Use `struct` or `struct<domain>` with `meta` and PascalCase types |
 | `target<bin,http> name { modules X }` | target with `modules` field is not in current CLI | Use `target<bin,http> { package name }` |
 | `list<str>` or `list: List<str>` | Lowercase generic types not supported | Use `List<String>` |
 | Force all domain facts into a large `domain.mju` | Navigation and module ownership become hard to review | Split files inside the same domain package |
@@ -382,7 +382,7 @@ Use `jumo init` as the current syntax reference when uncertain. Verify small edi
 ## Do
 
 - Treat source `.mju` files as authoritative; generated summaries are navigation aids.
-- Use `struct` (not `struct<domain>`) with PascalCase field types (`String`, `Int`, `DateTime`, `Boolean`, `List<Type>`).
+- Use `struct` (or `struct<domain>` / `struct<config>` / `struct<ui>`) with PascalCase field types (`String`, `Int`, `DateTime`, `Boolean`, `List<Type>`).
 - Use `unique` prefix for primary key fields.
 - Use `meta` blocks for Chinese/English display labels, summaries, and tags; prefer the `tags "a","b","c"` list form for multiple tags.
 - Prefer one module per directory (`module/<name>/_mod.mju` + `items.mju`) so `owns` can be inferred instead of declared.
@@ -397,11 +397,16 @@ Use `jumo init` as the current syntax reference when uncertain. Verify small edi
 - Put flows in `behavior.mju`, verify cases in `verify.mju`, domain concepts in `domain.mju`.
 - Keep root `architecture.mju` only for cross-domain `layer` and `dependency_rule`.
 - Use `module Name { layer X responsible_for "..." }` syntax; in the directory-per-module layout omit `owns` (inferred) and omit `responsible_for` (defaults to the meta summary).
+- `actor can Name` accepts both command messages and `message<query>`; `usecase trigger` accepts command, query, or event.
+- `usecase` supports `screen <Region>` / `page <Region>` and `group <Name>` (alias `diagram <Name>`) for UI association and diagram splitting.
+- Region interactions support `on <op> emit <Event>` or directly `on <op> call <Command|Flow|Usecase>`.
+- `verify` supports list literals (`["a", "b"]`), `emitted Event.field == value`, `event Event`, and condition operators `!=`, `&&`, `||`, `<=`, `<`.
+- `profile.mju` is parsed and validated by `jumo verify`/`readiness`; `profile <Name> for <Domain>.target<kind[,surface]>` matches target domain when possible and falls back to kind/surface.
 
 ## Do Not
 
-- Do not use `struct<domain>`, `message<command>`, `actor<human>` angle-bracket annotations — not yet in CLI parser.
 - Do not use lowercase field types (`str`, `int`, `datetime`) — use PascalCase (`String`, `Int`, `DateTime`).
+- Do not assume `message<command>`, `actor<human>`, `struct<domain>`, `region<page>` are unsupported — current CLI supports them; keep angle-bracket forms consistent with the parser.
 - Do not put `target<bin,http>` in `binding.mju` — put it in `runtime/service/<name>/target.mju`.
 - Do not name the static module file `architecture.mju` — use `module.mju`.
 - Do not put `layer` inside modules in `module.mju` — use `module Name { layer X }` syntax.

@@ -143,13 +143,12 @@ These are heuristics. When in doubt, keep the field and add a note in `review.md
 
 ## Mapping Rules
 
-**Note**: These mappings reflect the Jumo 2.0 design language. The current `jumo verify` CLI parser supports a subset. When generating `.mju` files that must pass `jumo verify`, adapt as follows:
-- `struct<domain>` → `struct` (omit angle-bracket annotation)
+**Note**: These mappings reflect the Jumo 2.0 design language. The current `jumo verify` CLI supports the following forms; keep generated `.mju` files consistent:
+- `struct<domain>` → `struct<domain>` (or plain `struct`; both are accepted)
 - `message<command>` → keep as `message<command>` (current syntax); plain `command` is legacy-compatible
 - `message<response>` → keep, or reference the payload struct directly as an `entry`'s `output SomeStruct`
-- `actor<human>`, `actor<system>` → `actor` (annotate role via `meta` tags)
-- `struct<config>`, `struct<ui>` → `struct` (annotate via `meta` tags)
-- `cap`, `storage`, `failure` → document in `architecture.mju` comments or plan for future CLI support
+- `actor<human>`, `actor<system>` → keep or use plain `actor`
+- `struct<config>`, `struct<ui>` → keep or use plain `struct` (annotate via `meta` tags)
 - All field types must use PascalCase: `String`, `Int`, `DateTime`, `Boolean`, `List<Type>`
 
 - `type_defs` with `#[jumo(kind = "struct")]` (Rust) or `@Jumo(kind = "struct")` (Java) maps to `struct` (or `struct<domain>` in 2.0 design).
