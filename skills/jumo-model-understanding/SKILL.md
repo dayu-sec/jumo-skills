@@ -357,11 +357,12 @@ Convenience defaults (omit to get the default, keep to override):
 ```bash
 jumo init /tmp/example
 jumo verify jumo/model
+jumo verify --allow-empty-verify jumo/model
 jumo-code diff <project>
 jumo-code align <project> --check
 ```
 
-Use `jumo init` as the current syntax reference when uncertain. Verify small edits frequently.
+Use `jumo init` as the current syntax reference when uncertain. Verify small edits frequently. For early design models that have no `verify` block yet, run `jumo verify --allow-empty-verify <path>` (design-only parse/validation).
 
 ## Common Pitfalls
 
@@ -390,6 +391,7 @@ Use `jumo init` as the current syntax reference when uncertain. Verify small edi
 - Use `message<command> Name = BaseStruct { ... }` / `command Name = BaseStruct { ... }` to share repeated request fields (e.g. `requested_by`).
 - Run `jumo verify` after every model edit — verify incrementally, one concept at a time.
 - Use `jumo init` as the current syntax reference when uncertain about supported syntax.
+- To install a lightweight CLI without GUI dependencies: `cargo install --path jumo-studio --no-default-features --bin jumo` (or run `jumo-studio/scripts/install-jumo-cli.sh`).
 - Put module definitions in `static/<domain>/module.mju` — NOT `architecture.mju`.
 - Put build targets in `runtime/service/<name>/target.mju` — NOT `binding.mju`.
 - Put service declarations in `runtime/service/<name>/service.mju` with `kind bin<http>` + `uses module`.
