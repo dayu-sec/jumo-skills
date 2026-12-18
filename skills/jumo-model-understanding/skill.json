@@ -2,7 +2,7 @@
   "name": "jumo-model-understanding",
   "version": "2.0.0",
   "display_name": "Jumo Model Understanding",
-  "description": "How to understand current Jumo 2.0 language and model concepts when drafting models, reviewing jumo-studio views, or implementing generated code. Covers static domain packages, runtime subsystems/services, module-split files, interfaces, use cases, layout regions, topology, bindings, profiles, and common pitfalls.",
+  "description": "How to understand current Jumo 2.0 language and model concepts when drafting models, reviewing jumo-studio views, or implementing generated code. Covers static domain packages, runtime subsystems/services, module-split files, interfaces, use cases, layout regions, topology, bindings, generation stacks, and common pitfalls.",
   "author": "jumo",
   "license": "MIT",
   "platforms": ["claude-code", "codex", "agents"],

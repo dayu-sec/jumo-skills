@@ -25,7 +25,7 @@
       "implement.*http.*rust",
       "axum.*jumo",
       "http.*bin.*target",
-      "profile.*HttpRust"
+      "stack.*HttpRust"
     ]
   },
   "files": {

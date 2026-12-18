@@ -228,7 +228,7 @@ subsystem AccessAudit {
 
 ```mju
 service access-audit-api {
-  kind bin<http>
+  kind service<http>
   exposes DataSec.AccessAuditInterface
   uses module DataSec.AccessAuditApplication
 }

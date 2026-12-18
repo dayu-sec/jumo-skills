@@ -1,16 +1,16 @@
 ---
 name: http-rust-axum
-description: How to implement Jumo 2.0 runtime service target<bin,http> / HttpRust skeletons. Covers axum Router construction, binding.mju routes/statuses/outcomes, actor identity, config/storage wiring, handler structure, and protocol separation.
+description: How to implement Jumo 2.0 runtime service target kind bin<http> / HttpRust skeletons. Covers axum Router construction, binding.mju routes/statuses/outcomes, actor identity, config/storage wiring, handler structure, and protocol separation.
 triggers:
   - implementing HttpRust
-  - target<bin,http>
+  - target kind bin<http>
   - axum web server
   - http rust profile
 ---
 
 # HTTP Rust Axum
 
-Use this skill for `profile HttpRust for ... target<bin,http>` or a generated `runtime/service/<service>` with `kind bin<http>`.
+Use this skill for `stack HttpRust for Global { target kind bin<http> ... }` or a generated `runtime/service/<service>` with `kind service<http>`.
 
 ## Read First
 

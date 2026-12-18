@@ -40,8 +40,8 @@ JUMO_SKILLS_REF=v1.0 ./install-skill.sh jumo-model-understanding
 
 ### Skeleton Implementation
 - `generated-skeleton-implementation`: how to work inside Rust or Java skeletons produced by `jumo-code generate`.
-- `http-rust-axum`: how to implement runtime service `target<bin,http>` / `HttpRust` skeletons.
-- `http-java-spring-boot`: how to implement runtime service `target<bin,http>` / `HttpJava` Spring Boot skeletons.
+- `http-rust-axum`: how to implement runtime service `target <name> { kind bin<http> ... }` / `HttpRust` skeletons.
+- `http-java-spring-boot`: how to implement runtime service `target <name> { kind bin<http> ... }` / `HttpJava` Spring Boot skeletons.
 
 ### Code Generation Strategy
 - `jumo-codegen-strategy`: decide when to use `jumo-code generate` (greenfield — 0 or very little code, large/complete model) vs AI direct code generation (feature increments), and run post-generation initial verification against the model — surfacing differences and asking the engineer for the handling direction.

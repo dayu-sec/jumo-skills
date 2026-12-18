@@ -1,9 +1,9 @@
 ---
 name: http-java-spring-boot
-description: How to implement Jumo 2.0 runtime service target<bin,http> / HttpJava skeletons with Spring Boot. Covers controller construction, binding.mju routes/statuses/outcomes, actor identity, service wiring, config/storage bindings, and JPA repositories.
+description: How to implement Jumo 2.0 runtime service target kind bin<http> / HttpJava skeletons with Spring Boot. Covers controller construction, binding.mju routes/statuses/outcomes, actor identity, service wiring, config/storage bindings, and JPA repositories.
 triggers:
   - implementing HttpJava
-  - target<bin,http> profile java
+  - target kind bin<http> stack java
   - Spring Boot
   - java spring boot web server
   - http java profile
@@ -11,7 +11,7 @@ triggers:
 
 # HTTP Java Spring Boot
 
-Use this skill for `profile HttpJava for ... target<bin,http>` or a generated `runtime/service/<service>` with `kind bin<http>`.
+Use this skill for `stack HttpJava for Global { target kind bin<http> ... }` or a generated `runtime/service/<service>` with `kind service<http>`.
 
 ## Read First
 

@@ -113,7 +113,7 @@ Keep `jumo/model/` committed. Keep `jumo/draft/` temporary and uncommitted.
 | Service-specific assembly details | `jumo/model/runtime/service/<service>/assembly.mju` |
 | Nodes, resources, networks, links, deployment binds | `jumo/model/runtime/topology.mju` |
 | Platform/root targets and subsystem composition | `jumo/model/runtime/target.mju` |
-| Generation profiles | `jumo/model/profile.mju` |
+| Generation stacks (`stack` declarations) | `jumo/model/profile.mju` |
 
 `runtime/subsystem/<name>/usecase.mju` and `runtime/subsystem/<name>/layout.mju` are intentionally adjacent in navigation. Do not bury subsystem use cases under static domain architecture.
 
@@ -160,7 +160,7 @@ Use `runtime/subsystem/<name>/subsystem.mju` for deployable business boundaries,
 
 ```mju
 service warp-insight-admin {
-  kind bin<http>
+  kind service<http>
   exposes Control.AgentControlInterface
   uses module Control.AdminApplication
 }

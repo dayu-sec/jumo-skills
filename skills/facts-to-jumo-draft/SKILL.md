@@ -120,11 +120,13 @@ These are heuristics. When in doubt, keep the field and add a note in `review.md
 | `static/<domain>/verify.mju` | `verify` cases | production behavior declarations |
 | `runtime/subsystem/<name>/subsystem.mju` | `subsystem` declaration, `uses service`, optional `uses module` | static domain facts |
 | `runtime/subsystem/<name>/usecase.mju` | subsystem-level `usecase` blocks | static architecture |
-| `runtime/subsystem/<name>/layout.mju` | `struct<ui>`, UI messages/events, `region`, `bind Struct to Region` | storage or deployment binding |
+| `runtime/subsystem/<name>/layout.mju` | `struct<ui>`, UI messages/events, `region`, `bind view Struct to Region` | storage or deployment binding |
 | `runtime/service/<name>/service.mju` | runtime `service`, `kind`, `surface`, `exposes`, `uses module` | static module ownership |
-| `runtime/service/<name>/target.mju` | service-specific `target<...>` details | domain concepts |
+| `runtime/service/<name>/target.mju` | service-specific `target <name> { kind bin<http> ... uses service <service> }` details | domain concepts |
 | `runtime/topology.mju` | `node`, `resource`, `network`, `link`, deployment `bind` | domain module ownership |
 | `runtime/target.mju` | platform/root targets and subsystem composition | route or storage adapter details |
+
+> Canonical syntax reference: use `jumo-model-understanding` for the current Jumo 2.0 DSL and its **Old → New Syntax Conversion** table (`bind` subtypes, `key = value`, `target`/`stack` headers, `stage<kind>`, `usecase on/trigger`, `config ... for service`, `provides` without protocol, `meta tags`, etc.). The parser rejects removed syntax with `SYNTAX-REMOVED:<rule>`.
 
 > `cap` trait definitions (op list) go in `static/<domain>/behavior.mju`. `cap` name references (e.g., `depends InventoryPort`) can appear in `static/<domain>/architecture.mju` module sections.
 > `interface entry` goes in the domain package as the stable external contract declaration. Route/HTTP binding details belong in `binding.mju`.
@@ -145,7 +147,7 @@ These are heuristics. When in doubt, keep the field and add a note in `review.md
 
 **Note**: These mappings reflect the Jumo 2.0 design language. The current `jumo verify` CLI supports the following forms; keep generated `.mju` files consistent:
 - `struct<domain>` → `struct<domain>` (or plain `struct`; both are accepted)
-- `message<command>` → keep as `message<command>` (current syntax); plain `command` is legacy-compatible
+- `message<command>` → keep as `message<command>` (current syntax); plain `command` is rejected — convert it to `message<command>`
 - `message<response>` → keep, or reference the payload struct directly as an `entry`'s `output SomeStruct`
 - `actor<human>`, `actor<system>` → keep or use plain `actor`
 - `struct<config>`, `struct<ui>` → keep or use plain `struct` (annotate via `meta` tags)
@@ -205,8 +207,8 @@ Example layout output:
 ```mju
 region<page> AuditReportScreen {
   orientation grid
-  contains AuditFilterBar { row: 1, col: 1, width: fill }
-  contains AuditFindingList { row: 2, col: 1, height: fill }
+  contains AuditFilterBar { row = 1, col = 1, width = fill }
+  contains AuditFindingList { row = 2, col = 1, height = fill }
   layout fill_remaining
 }
 ```
@@ -258,8 +260,7 @@ struct Inventory {
   meta {
     label zh "库存"
     label en "Inventory"
-    tag "op:reserve"
-    tag "op:release"
+    tags "op:reserve", "op:release"
   }
 
   unique sku: String
