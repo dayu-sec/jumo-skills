@@ -384,6 +384,7 @@ The parser rejects removed syntax directly with `SYNTAX-REMOVED:<rule>` and a ca
 | `equals/gt/gte/lt/lte/contains/matches(...)` conditions | infix `==`, `>`, `>=`, `<`, `<=`, `includes`, `matches` | `DEP-CONDITION-PREDICATE` | yes |
 | verify `event X` | `emitted X` | `DEP-VERIFY-EVENT` | yes |
 | `target<bin,http> name { ... }` | `target name { kind bin<http> ... }` | `DEP-TARGET-HEADER` | yes |
+| `storage Name<kind> for Target { ... }` | `storage Name for Target { kind <kind> ... }` | `DEP-STORAGE-HEADER` | yes |
 | `profile P for D { ... }` (old keyword) | `stack P for D { ... }` | `DEP-STACK-KEYWORD` | yes |
 | `stack P for D.target<k,s> { ... }` | `stack P for D { target kind k<s> ... }` | `DEP-STACK-MATCH` | yes |
 | `provides I by protocol<p>` | `provides I` (protocol on `bind interface I by protocol<p>`) | `DEP-PROVIDES-PROTOCOL` | yes |
